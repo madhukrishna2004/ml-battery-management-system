@@ -1,0 +1,41 @@
+Data source: NASA_PCoE_KAGGLE_CSV   test cell(s): ['B0018']   rows: 118,475
+
+Model comparison on the held-out test cell (SOC error in percentage points):
+                                     model  MAE_pp  RMSE_pp     R2  MaxAE_pp  n_samples
+         Coulomb counting (rated capacity)  14.456   16.933 0.7080    32.378     118475
+Coulomb counting (previous-cycle capacity)   0.452    0.675 0.9995     8.073     118475
+                             Random Forest   2.850    4.996 0.9746    28.334     118475
+                                   XGBoost   3.136    5.415 0.9701    28.599     118475
+
+By operating condition (cycle type):
+cycle_type                                      model  MAE_pp  RMSE_pp     R2
+    charge          Coulomb counting (rated capacity)  15.826   18.126 0.6282
+    charge Coulomb counting (previous-cycle capacity)   0.479    0.588 0.9996
+    charge                              Random Forest   2.541    4.690 0.9751
+    charge                                    XGBoost   2.519    4.819 0.9737
+ discharge          Coulomb counting (rated capacity)  10.453   12.828 0.8045
+ discharge Coulomb counting (previous-cycle capacity)   0.372    0.881 0.9991
+ discharge                              Random Forest   3.752    5.799 0.9601
+ discharge                                    XGBoost   4.937    6.867 0.9440
+
+Sensitivity to measurement / initialisation errors:
+scenario                                    current_gain_+2pct  current_offset_+20mA   ideal  initial_soc_-10pp
+model                                                                                                          
+Coulomb counting (previous-cycle capacity)               1.759                 1.572   0.675              4.939
+Coulomb counting (rated capacity)                       15.872                16.059  16.933             16.091
+Random Forest                                            5.174                 4.997   4.996              4.996
+XGBoost                                                  5.421                 5.237   5.415              5.415
+
+SOH on test cell: MAE 4.230 pp, RMSE 4.525 pp, R2 0.6560
+
+Saved figures:
+   results/dataset_evaluation/figures/soc_actual_vs_predicted.png
+   results/dataset_evaluation/figures/prediction_error.png
+   results/dataset_evaluation/figures/residual_distribution.png
+   results/dataset_evaluation/figures/actual_vs_predicted_scatter.png
+   results/dataset_evaluation/figures/model_comparison.png
+   results/dataset_evaluation/figures/error_vs_cycle.png
+   results/dataset_evaluation/figures/soh_measured_vs_predicted.png
+   results/dataset_evaluation/figures/capacity_degradation.png
+
+Evaluation complete.

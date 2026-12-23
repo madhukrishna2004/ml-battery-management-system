@@ -1,0 +1,71 @@
+{
+  "capacity_ah": 2.0,
+  "nominal_voltage_v": 3.7,
+  "r0_ohm": 0.05,
+  "r1_ohm": 0.03,
+  "c1_farad": 1500.0,
+  "initial_soc_pct": 80.0,
+  "initial_temp_c": 25.0,
+  "ambient_temp_c": 25.0,
+  "soh_pct": 100.0,
+  "v_min": 2.7,
+  "v_max": 4.2,
+  "time_step_s": 5.0,
+  "cycle_index_feature": 1,
+  "coulomb_counter_initial_soc_pct": 90.0,
+  "sensor_settings": {
+    "voltage_noise_std": 0.002,
+    "current_noise_std": 0.01,
+    "temperature_noise_std": 0.0,
+    "current_offset_a": 0.02,
+    "current_gain_error": 0.0,
+    "seed": 42
+  },
+  "thresholds": {
+    "low_soc_pct": 20.0,
+    "critical_soc_pct": 10.0,
+    "high_temp_c": 45.0,
+    "critical_temp_c": 55.0,
+    "high_current_a": 4.0,
+    "min_voltage_v": 2.7,
+    "max_voltage_v": 4.25
+  },
+  "profile": [
+    {
+      "stage": "Stage 1 - Idle",
+      "duration_s": 300,
+      "current_a": 0.0,
+      "extra_heat_w": 0.0
+    },
+    {
+      "stage": "Stage 2 - Low discharge",
+      "duration_s": 900,
+      "current_a": -0.5,
+      "extra_heat_w": 0.0
+    },
+    {
+      "stage": "Stage 3 - Medium discharge",
+      "duration_s": 900,
+      "current_a": -1.5,
+      "extra_heat_w": 0.0
+    },
+    {
+      "stage": "Stage 4 - High discharge",
+      "duration_s": 600,
+      "current_a": -3.0,
+      "extra_heat_w": 0.0
+    },
+    {
+      "stage": "Stage 5 - Reduced load",
+      "duration_s": 900,
+      "current_a": -1.0,
+      "extra_heat_w": 0.0
+    },
+    {
+      "stage": "Stage 6 - Idle",
+      "duration_s": 600,
+      "current_a": 0.0,
+      "extra_heat_w": 0.0
+    }
+  ]
+}

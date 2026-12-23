@@ -1,0 +1,2 @@
+model,MAE_pct_points,RMSE_pct_points,R2,n_cycles
+Random Forest (SOH),4.23,4.525,0.656,132

@@ -1,0 +1,22 @@
+{
+  "apparent_resistance_ohm": 0.10058075970042443,
+  "apparent_resistance_per_cell_ohm": {
+    "B0005": 0.10130113859930795,
+    "B0007": 0.1003313972661313
+  },
+  "load_steps_used": 336,
+  "identified_from": "training cells only (discharge load-on steps, rest -> 2 A)",
+  "note": "Apparent resistance: includes ~10 s of polarisation; not the pure ohmic resistance.",
+  "soc_features_in_order": [
+    "v_ocv_est",
+    "v_ocv_mean_60s",
+    "current",
+    "i_mean_60s",
+    "temperature",
+    "v_std_60s",
+    "dvdt_60s",
+    "cycle_index"
+  ],
+  "rolling_window_s": 60.0,
+  "data_source": "NASA_PCoE_KAGGLE_CSV"
+}

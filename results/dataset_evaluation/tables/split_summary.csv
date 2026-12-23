@@ -1,0 +1,4 @@
+subset,cells,rows,percent_rows,cycles
+train,"B0005, B0007",284412,50.61,666
+validation,B0006,159120,28.31,333
+test,B0018,118475,21.08,262

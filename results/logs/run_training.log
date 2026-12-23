@@ -1,0 +1,108 @@
+
+========================================================================
+MODULE 1 - DATASET LOADING
+========================================================================
+Data source: NASA_PCoE_KAGGLE_CSV
+Rows: 2,089,050   Columns: 12
+Columns: data_source, cell_id, cycle_number, cycle_type, cycle_index, time_s, voltage, current, temperature, ambient_temp_c, capacity_ah, source_file
+
+First records:
+             data_source cell_id  cycle_number cycle_type  cycle_index  time_s   voltage   current  temperature  ambient_temp_c  capacity_ah source_file
+0  NASA_PCoE_KAGGLE_CSV   B0005             1     charge            1   0.000  3.873017 -0.001201    24.655358            24.0          NaN   05121.csv
+1  NASA_PCoE_KAGGLE_CSV   B0005             1     charge            1   2.532  3.479394 -4.030268    24.666480            24.0          NaN   05121.csv
+2  NASA_PCoE_KAGGLE_CSV   B0005             1     charge            1   5.500  4.000588  1.512731    24.675394            24.0          NaN   05121.csv
+3  NASA_PCoE_KAGGLE_CSV   B0005             1     charge            1   8.344  4.012395  1.509063    24.693865            24.0          NaN   05121.csv
+4  NASA_PCoE_KAGGLE_CSV   B0005             1     charge            1  11.125  4.019708  1.511318    24.705069            24.0          NaN   05121.csv
+
+Missing values per column: {'voltage': 2, 'current': 2, 'temperature': 2, 'capacity_ah': 1903329}
+Duplicate rows: 0
+Out-of-range measurements: {'voltage': 15, 'current': 0, 'temperature': 0}
+
+Dataset summary:
+ cell_id          data_source  samples  charge_cycles  discharge_cycles  voltage_min_V  voltage_max_V  current_min_A  current_max_A  temperature_min_C  temperature_max_C  ambient_temp_C  median_sampling_interval_s  capacity_first_Ah  capacity_last_Ah
+  B0005 NASA_PCoE_KAGGLE_CSV   591458            170               168          0.003          8.393         -4.480          1.531              23.21              41.45            24.0                        2.91             1.8565            1.3251
+  B0006 NASA_PCoE_KAGGLE_CSV   591458            170               168         -0.001          8.083         -4.481          1.530              22.98              42.01            24.0                        2.91             2.0353            1.1857
+  B0007 NASA_PCoE_KAGGLE_CSV   591458            170               168          0.003          8.333         -2.262          1.507              22.97              42.33            24.0                        2.91             1.8911            1.4325
+  B0018 NASA_PCoE_KAGGLE_CSV   314676            134               132          2.279          4.300         -4.509          1.536              21.81              38.88            24.0                        5.02             1.8550            1.3411
+
+========================================================================
+MODULE 2 - PREPROCESSING
+========================================================================
+  NOTE: step 'active_segment' removed 345,838 rows (16.6 %) - reason: rest/relaxation samples before current start and after cut-off removed
+Reference-SOC check: integrated vs dataset capacity, mean |diff| = 0.0086 Ah, max = 0.0186 Ah
+Apparent resistance R_app = 100.6 mOhm from 336 discharge load-on steps (training cells only; per cell: B0005 101.3 mOhm, B0007 100.3 mOhm). Includes ~10 s of polarisation - not pure ohmic resistance.
+  NOTE: step 'sampling_harmonisation' removed 1,171,381 rows (67.6 %) - reason: decimated to >= 10 s spacing for model tables (features computed first)
+
+Preprocessing log:
+                   step  rows_before  rows_after  rows_removed  percent_removed                                                                    note
+       type_correction      2089050     2089050             0            0.000                   numeric conversion; only charge/discharge cycles kept
+        missing_values      2089050     2089048             2            0.000                   rows without time/voltage/current/temperature dropped
+            duplicates      2089048     2089048             0            0.000                        exact duplicates and repeated timestamps removed
+        invalid_values      2089048     2089033            15            0.001              outside 1.5-4.5 V, ±6 A or -20-80 °C (config.VALID_RANGES)
+        active_segment      2089033     1743195        345838           16.555  rest/relaxation samples before current start and after cut-off removed
+          short_cycles      1743195     1743195             0            0.000                        cycles with fewer than 10 active samples removed
+         reference_soc      1743195     1733388          9807            0.563                   16 cycles without a defensible reference SOC excluded
+sampling_harmonisation      1733388      562007       1171381           67.578 decimated to >= 10 s spacing for model tables (features computed first)
+
+========================================================================
+MODULE 3 - EXPLORATORY DATA ANALYSIS
+========================================================================
+  saved results/dataset_evaluation/figures/voltage_analysis.png
+  saved results/dataset_evaluation/figures/current_analysis.png
+  saved results/dataset_evaluation/figures/temperature_analysis.png
+  saved results/dataset_evaluation/figures/soc_distribution.png
+  saved results/dataset_evaluation/figures/voltage_vs_soc.png
+  saved results/dataset_evaluation/figures/current_vs_soc.png
+  saved results/dataset_evaluation/figures/temperature_vs_soc.png
+  saved results/dataset_evaluation/figures/discharge_behaviour.png
+  saved results/dataset_evaluation/figures/cycle_behaviour.png
+  saved results/dataset_evaluation/figures/correlation_heatmap.png
+
+========================================================================
+MODULE 4 - TRAIN / VALIDATION / TEST SPLIT (by complete cell)
+========================================================================
+    subset        cells   rows  percent_rows  cycles
+     train B0005, B0007 284412         50.61     666
+validation        B0006 159120         28.31     333
+      test        B0018 118475         21.08     262
+
+========================================================================
+MODULES 6-7 - RANDOM FOREST AND XGBOOST
+========================================================================
+
+[Random Forest] hyper-parameter search on the validation cell
+    {'n_estimators': 120, 'max_depth': 10, 'min_samples_leaf': 10, 'max_features': 0.6} -> validation RMSE 5.249 pp, MAE 3.218 pp
+    {'n_estimators': 120, 'max_depth': 10, 'min_samples_leaf': 30, 'max_features': 0.6} -> validation RMSE 5.412 pp, MAE 3.285 pp
+    {'n_estimators': 120, 'max_depth': 16, 'min_samples_leaf': 10, 'max_features': 0.6} -> validation RMSE 5.232 pp, MAE 3.160 pp
+    {'n_estimators': 120, 'max_depth': 16, 'min_samples_leaf': 30, 'max_features': 0.6} -> validation RMSE 5.331 pp, MAE 3.210 pp
+    {'n_estimators': 120, 'max_depth': 22, 'min_samples_leaf': 10, 'max_features': 0.6} -> validation RMSE 5.206 pp, MAE 3.154 pp
+    {'n_estimators': 120, 'max_depth': 22, 'min_samples_leaf': 30, 'max_features': 0.6} -> validation RMSE 5.357 pp, MAE 3.214 pp
+  best parameters: {'n_estimators': 120, 'max_depth': 22, 'min_samples_leaf': 10, 'max_features': 0.6}
+  saved random_forest_model.pkl (122.5 MB) and random_forest_model_config.json
+
+[XGBoost] hyper-parameter search with early stopping on the validation cell
+    {'max_depth': 4, 'learning_rate': 0.05} -> validation RMSE 5.236 pp, MAE 3.345 pp
+    {'max_depth': 4, 'learning_rate': 0.1} -> validation RMSE 5.228 pp, MAE 3.355 pp
+    {'max_depth': 6, 'learning_rate': 0.05} -> validation RMSE 4.980 pp, MAE 3.139 pp
+    {'max_depth': 6, 'learning_rate': 0.1} -> validation RMSE 4.965 pp, MAE 3.154 pp
+    {'max_depth': 8, 'learning_rate': 0.05} -> validation RMSE 4.972 pp, MAE 3.062 pp
+    {'max_depth': 8, 'learning_rate': 0.1} -> validation RMSE 5.008 pp, MAE 3.088 pp
+  best parameters: {'max_depth': 6, 'learning_rate': 0.1}, trees: 150
+  saved xgboost_model.pkl (0.2 MB) and xgboost_model_config.json
+
+========================================================================
+MODULE 8 - OPTIONAL SOH ESTIMATION
+========================================================================
+
+[SOH Random Forest] hyper-parameter search on the validation cell
+    {'n_estimators': 300, 'max_depth': 4, 'min_samples_leaf': 1} -> validation RMSE 5.167 pp, MAE 4.705 pp
+    {'n_estimators': 300, 'max_depth': 4, 'min_samples_leaf': 3} -> validation RMSE 5.166 pp, MAE 4.704 pp
+    {'n_estimators': 300, 'max_depth': 8, 'min_samples_leaf': 1} -> validation RMSE 4.995 pp, MAE 4.566 pp
+    {'n_estimators': 300, 'max_depth': 8, 'min_samples_leaf': 3} -> validation RMSE 5.060 pp, MAE 4.622 pp
+    {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 1} -> validation RMSE 4.997 pp, MAE 4.569 pp
+    {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 3} -> validation RMSE 5.060 pp, MAE 4.623 pp
+  saved soh_model.pkl (2.0 MB) and soh_model_config.json
+
+========================================================================
+TRAINING COMPLETE in 306 s  -  next: python scripts/run_evaluation.py
+========================================================================

@@ -1,0 +1,9 @@
+time_s,event,severity,detail
+0.0,Simulation started,INFO,"profile 'charging', initial SOC 30 %"
+0.0,Charging start,INFO,Charging (CC-CV): +1.00 A requested
+5.0,LOW SOC WARNING,WARNING,estimated SOC 10.9 % (limit 20.0 %)
+10.0,LOW SOC CRITICAL,CRITICAL,estimated SOC 7.8 % (limit 10.0 %)
+125.0,LOW SOC WARNING,WARNING,estimated SOC 13.4 % (limit 20.0 %)
+245.0,LOW SOC cleared,INFO,
+6775.0,Charge complete,INFO,CV current below cut-off
+6775.0,Simulation completed,INFO,final simulated SOC 99.8 %

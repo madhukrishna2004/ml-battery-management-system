@@ -1,0 +1,5 @@
+cell_id,data_source,samples,charge_cycles,discharge_cycles,voltage_min_V,voltage_max_V,current_min_A,current_max_A,temperature_min_C,temperature_max_C,ambient_temp_C,median_sampling_interval_s,capacity_first_Ah,capacity_last_Ah
+B0005,NASA_PCoE_KAGGLE_CSV,591458,170,168,0.003,8.393,-4.48,1.531,23.21,41.45,24.0,2.91,1.8565,1.3251
+B0006,NASA_PCoE_KAGGLE_CSV,591458,170,168,-0.001,8.083,-4.481,1.53,22.98,42.01,24.0,2.91,2.0353,1.1857
+B0007,NASA_PCoE_KAGGLE_CSV,591458,170,168,0.003,8.333,-2.262,1.507,22.97,42.33,24.0,2.91,1.8911,1.4325
+B0018,NASA_PCoE_KAGGLE_CSV,314676,134,132,2.279,4.3,-4.509,1.536,21.81,38.88,24.0,5.02,1.855,1.3411

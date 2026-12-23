@@ -1,0 +1,41 @@
+{
+  "capacity_ah": 2.0,
+  "nominal_voltage_v": 3.7,
+  "r0_ohm": 0.05,
+  "r1_ohm": 0.03,
+  "c1_farad": 1500.0,
+  "initial_soc_pct": 30.0,
+  "initial_temp_c": 25.0,
+  "ambient_temp_c": 25.0,
+  "soh_pct": 100.0,
+  "v_min": 2.7,
+  "v_max": 4.2,
+  "time_step_s": 5.0,
+  "cycle_index_feature": 1,
+  "coulomb_counter_initial_soc_pct": 30.0,
+  "sensor_settings": {
+    "voltage_noise_std": 0.0,
+    "current_noise_std": 0.0,
+    "temperature_noise_std": 0.0,
+    "current_offset_a": 0.0,
+    "current_gain_error": 0.0,
+    "seed": 42
+  },
+  "thresholds": {
+    "low_soc_pct": 20.0,
+    "critical_soc_pct": 10.0,
+    "high_temp_c": 45.0,
+    "critical_temp_c": 55.0,
+    "high_current_a": 4.0,
+    "min_voltage_v": 2.7,
+    "max_voltage_v": 4.25
+  },
+  "profile": [
+    {
+      "stage": "Charging (CC-CV)",
+      "duration_s": 10800,
+      "current_a": 1.0,
+      "extra_heat_w": 0.0
+    }
+  ]
+}

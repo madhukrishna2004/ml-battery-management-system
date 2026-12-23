@@ -1,0 +1,17 @@
+cell_id,cycle_number,cycle_type,reason
+B0005,1,charge,partial charge / CV not completed
+B0005,24,charge,partial charge / CV not completed
+B0005,85,charge,partial charge / CV not completed
+B0005,313,discharge,incomplete or not after a charge
+B0006,1,charge,partial charge / CV not completed
+B0006,24,charge,partial charge / CV not completed
+B0006,85,charge,partial charge / CV not completed
+B0006,313,discharge,incomplete or not after a charge
+B0007,1,charge,partial charge / CV not completed
+B0007,24,charge,partial charge / CV not completed
+B0007,85,charge,partial charge / CV not completed
+B0007,313,discharge,incomplete or not after a charge
+B0018,1,charge,partial charge / CV not completed
+B0018,115,charge,partial charge / CV not completed
+B0018,116,charge,partial charge / CV not completed
+B0018,140,charge,partial charge / CV not completed

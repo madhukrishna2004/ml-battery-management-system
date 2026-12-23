@@ -1,0 +1,8 @@
+time_s,event,severity,detail
+0.0,Simulation started,INFO,"profile 'high_temp', initial SOC 100 %"
+0.0,Discharging start,INFO,3 A discharge + 0.3 W heat input: -3.00 A requested
+265.0,HIGH TEMPERATURE WARNING,WARNING,45.1 °C (limit 45.0 °C)
+950.0,HIGH TEMPERATURE CRITICAL,CRITICAL,55.0 °C (limit 55.0 °C)
+2010.0,LOW SOC WARNING,WARNING,estimated SOC 19.2 % (limit 20.0 %)
+2120.0,LOW SOC CRITICAL,CRITICAL,estimated SOC 9.5 % (limit 10.0 %)
+2400.0,Simulation completed,INFO,final simulated SOC 0.0 %

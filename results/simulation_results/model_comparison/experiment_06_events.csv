@@ -1,0 +1,27 @@
+time_s,event,severity,detail
+0.0,Simulation started,INFO,"profile 'variable_load', initial SOC 80 %"
+0.0,Idle start,INFO,Stage 1 - Idle: +0.00 A requested
+300.0,Load change,INFO,Stage 2 - Low discharge: -0.50 A requested
+1200.0,Load change,INFO,Stage 3 - Medium discharge: -1.50 A requested
+2100.0,Load change,INFO,Stage 4 - High discharge: -3.00 A requested
+2700.0,Load change,INFO,Stage 5 - Reduced load: -1.00 A requested
+2705.0,LOW SOC WARNING,WARNING,estimated SOC 14.5 % (limit 20.0 %)
+2750.0,LOW SOC CRITICAL,CRITICAL,estimated SOC 9.5 % (limit 10.0 %)
+2775.0,LOW SOC WARNING,WARNING,estimated SOC 12.9 % (limit 20.0 %)
+2800.0,LOW SOC cleared,INFO,
+3600.0,Load change,INFO,Stage 6 - Idle: +0.00 A requested
+3605.0,LOW SOC WARNING,WARNING,estimated SOC 11.3 % (limit 20.0 %)
+3610.0,LOW SOC CRITICAL,CRITICAL,estimated SOC 4.1 % (limit 10.0 %)
+3660.0,LOW SOC WARNING,WARNING,estimated SOC 12.4 % (limit 20.0 %)
+3675.0,LOW SOC cleared,INFO,
+3680.0,LOW SOC WARNING,WARNING,estimated SOC 19.5 % (limit 20.0 %)
+3705.0,LOW SOC cleared,INFO,
+3850.0,LOW SOC WARNING,WARNING,estimated SOC 18.7 % (limit 20.0 %)
+3855.0,LOW SOC cleared,INFO,
+4015.0,LOW SOC WARNING,WARNING,estimated SOC 18.1 % (limit 20.0 %)
+4020.0,LOW SOC cleared,INFO,
+4070.0,LOW SOC WARNING,WARNING,estimated SOC 19.5 % (limit 20.0 %)
+4075.0,LOW SOC cleared,INFO,
+4160.0,LOW SOC WARNING,WARNING,estimated SOC 18.5 % (limit 20.0 %)
+4165.0,LOW SOC cleared,INFO,
+4200.0,Simulation completed,INFO,final simulated SOC 17.5 %

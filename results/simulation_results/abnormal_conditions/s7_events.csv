@@ -1,0 +1,14 @@
+time_s,event,severity,detail
+0.0,Simulation started,INFO,"profile 'high_current', initial SOC 90 %"
+0.0,Discharging start,INFO,Light load: -0.50 A requested
+300.0,Load change,INFO,Sudden high load: -4.50 A requested
+305.0,HIGH CURRENT WARNING,WARNING,|I| = 4.50 A (limit 4.0 A)
+540.0,Load change,INFO,Light load: -0.50 A requested
+545.0,HIGH CURRENT cleared,INFO,
+840.0,Load change,INFO,Sudden high load: -4.50 A requested
+845.0,HIGH CURRENT WARNING,WARNING,|I| = 4.50 A (limit 4.0 A)
+1080.0,Load change,INFO,Idle: +0.00 A requested
+1085.0,HIGH CURRENT cleared,INFO,
+1110.0,LOW SOC WARNING,WARNING,estimated SOC 17.4 % (limit 20.0 %)
+1215.0,LOW SOC cleared,INFO,
+1380.0,Simulation completed,INFO,final simulated SOC 55.8 %

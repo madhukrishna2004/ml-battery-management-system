@@ -1,0 +1,7 @@
+cycle_type,column,iqr_lower,iqr_upper,outliers_flagged,percent
+charge,voltage,4.0267,4.3132,240074,15.258
+charge,current,-1.9298,3.5439,0,0.0
+charge,temperature,20.6666,31.1253,5307,0.337
+discharge,voltage,2.9739,4.0809,5693,3.353
+discharge,current,-2.0422,-1.9607,0,0.0
+discharge,temperature,21.4146,42.7615,0,0.0

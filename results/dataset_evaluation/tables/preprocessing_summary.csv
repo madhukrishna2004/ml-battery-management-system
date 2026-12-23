@@ -1,0 +1,9 @@
+step,rows_before,rows_after,rows_removed,percent_removed,note
+type_correction,2089050,2089050,0,0.0,numeric conversion; only charge/discharge cycles kept
+missing_values,2089050,2089048,2,0.0,rows without time/voltage/current/temperature dropped
+duplicates,2089048,2089048,0,0.0,exact duplicates and repeated timestamps removed
+invalid_values,2089048,2089033,15,0.001,"outside 1.5-4.5 V, ±6 A or -20-80 °C (config.VALID_RANGES)"
+active_segment,2089033,1743195,345838,16.555,rest/relaxation samples before current start and after cut-off removed
+short_cycles,1743195,1743195,0,0.0,cycles with fewer than 10 active samples removed
+reference_soc,1743195,1733388,9807,0.563,16 cycles without a defensible reference SOC excluded
+sampling_harmonisation,1733388,562007,1171381,67.578,decimated to >= 10 s spacing for model tables (features computed first)

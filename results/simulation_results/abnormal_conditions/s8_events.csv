@@ -1,0 +1,5 @@
+time_s,event,severity,detail
+0.0,Simulation started,INFO,"profile 'discharging', initial SOC 95 %"
+0.0,Discharging start,INFO,Discharging: -1.50 A requested
+4565.0,Under-voltage cut-off reached,WARNING,load disconnected at the 2.7 V limit
+4565.0,Simulation completed,INFO,final simulated SOC 0.0 %

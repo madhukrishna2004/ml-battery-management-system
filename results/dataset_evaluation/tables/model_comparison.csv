@@ -1,0 +1,5 @@
+model,model_key,MAE_pp,RMSE_pp,R2,MaxAE_pp,n_samples
+Coulomb counting (rated capacity),coulomb_counting,14.456,16.933,0.708,32.378,118475
+Coulomb counting (previous-cycle capacity),coulomb_counting_prev_capacity,0.452,0.675,0.9995,8.073,118475
+Random Forest,random_forest,2.85,4.996,0.9746,28.334,118475
+XGBoost,xgboost,3.136,5.415,0.9701,28.599,118475

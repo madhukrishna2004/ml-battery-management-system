@@ -1,0 +1,135 @@
+{
+  "data_source": "NASA_PCoE_KAGGLE_CSV",
+  "environment": "A - dataset-based evaluation on held-out real records",
+  "test_cells": [
+    "B0018"
+  ],
+  "units": "SOC errors in percentage points (pp)",
+  "soc_overall": [
+    {
+      "model": "Coulomb counting (rated capacity)",
+      "MAE_pp": 14.456,
+      "RMSE_pp": 16.933,
+      "R2": 0.708,
+      "MaxAE_pp": 32.378,
+      "n_samples": 118475
+    },
+    {
+      "model": "Coulomb counting (previous-cycle capacity)",
+      "MAE_pp": 0.452,
+      "RMSE_pp": 0.675,
+      "R2": 0.9995,
+      "MaxAE_pp": 8.073,
+      "n_samples": 118475
+    },
+    {
+      "model": "Random Forest",
+      "MAE_pp": 2.85,
+      "RMSE_pp": 4.996,
+      "R2": 0.9746,
+      "MaxAE_pp": 28.334,
+      "n_samples": 118475
+    },
+    {
+      "model": "XGBoost",
+      "MAE_pp": 3.136,
+      "RMSE_pp": 5.415,
+      "R2": 0.9701,
+      "MaxAE_pp": 28.599,
+      "n_samples": 118475
+    }
+  ],
+  "soc_by_cycle_type": [
+    {
+      "cycle_type": "charge",
+      "model": "Coulomb counting (rated capacity)",
+      "MAE_pp": 15.826,
+      "RMSE_pp": 18.126,
+      "R2": 0.6282,
+      "MaxAE_pp": 32.046,
+      "n_samples": 88259
+    },
+    {
+      "cycle_type": "charge",
+      "model": "Coulomb counting (previous-cycle capacity)",
+      "MAE_pp": 0.479,
+      "RMSE_pp": 0.588,
+      "R2": 0.9996,
+      "MaxAE_pp": 1.509,
+      "n_samples": 88259
+    },
+    {
+      "cycle_type": "charge",
+      "model": "Random Forest",
+      "MAE_pp": 2.541,
+      "RMSE_pp": 4.69,
+      "R2": 0.9751,
+      "MaxAE_pp": 23.572,
+      "n_samples": 88259
+    },
+    {
+      "cycle_type": "charge",
+      "model": "XGBoost",
+      "MAE_pp": 2.519,
+      "RMSE_pp": 4.819,
+      "R2": 0.9737,
+      "MaxAE_pp": 24.846,
+      "n_samples": 88259
+    },
+    {
+      "cycle_type": "discharge",
+      "model": "Coulomb counting (rated capacity)",
+      "MAE_pp": 10.453,
+      "RMSE_pp": 12.828,
+      "R2": 0.8045,
+      "MaxAE_pp": 32.378,
+      "n_samples": 30216
+    },
+    {
+      "cycle_type": "discharge",
+      "model": "Coulomb counting (previous-cycle capacity)",
+      "MAE_pp": 0.372,
+      "RMSE_pp": 0.881,
+      "R2": 0.9991,
+      "MaxAE_pp": 8.073,
+      "n_samples": 30216
+    },
+    {
+      "cycle_type": "discharge",
+      "model": "Random Forest",
+      "MAE_pp": 3.752,
+      "RMSE_pp": 5.799,
+      "R2": 0.9601,
+      "MaxAE_pp": 28.334,
+      "n_samples": 30216
+    },
+    {
+      "cycle_type": "discharge",
+      "model": "XGBoost",
+      "MAE_pp": 4.937,
+      "RMSE_pp": 6.867,
+      "R2": 0.944,
+      "MaxAE_pp": 28.599,
+      "n_samples": 30216
+    }
+  ],
+  "best_params": {
+    "random_forest": {
+      "n_estimators": 120,
+      "max_depth": 22,
+      "min_samples_leaf": 10,
+      "max_features": 0.6
+    },
+    "xgboost": {
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "n_estimators": 150
+    }
+  },
+  "soh_test": {
+    "MAE_pct_points": 4.23,
+    "RMSE_pct_points": 4.525,
+    "R2": 0.656,
+    "n_cycles": 132
+  }
+}

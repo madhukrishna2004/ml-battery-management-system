@@ -1,0 +1,7 @@
+experiment,title,operating_condition,initial_soc_pct,final_simulated_soc_pct,duration_min,max_temperature_c,warning_events,MAE_coulomb_counting_pp,RMSE_coulomb_counting_pp,MAE_random_forest_pp,RMSE_random_forest_pp,MAE_xgboost_pp,RMSE_xgboost_pp
+Experiment 01,SOC estimation during charging,Charging (CC-CV),30.07,99.83,112.9,27.21,3,0.009,0.016,12.744,15.132,13.594,16.148
+Experiment 02,SOC estimation during discharging,Discharging,99.86,0.0,60.2,33.58,1,0.0,0.0,13.178,14.91,13.779,16.338
+Experiment 03,SOC estimation under variable load,Stage 1 - Idle | Stage 2 - Low discharge | Stage 3 - Medium discharge | Stage 4 - High discharge | Stage 5 - Reduced load | Stage 6 - Idle,90.0,27.5,70.0,34.2,3,0.037,0.05,9.194,11.562,9.369,10.979
+Experiment 04,Battery temperature variation,3 A discharge + 0.3 W heat input,99.79,0.0,40.0,64.57,4,0.0,0.0,5.915,7.187,4.107,5.1
+Experiment 05,Low-SOC warning demonstration,Discharging,29.86,0.0,18.1,30.11,1,0.0,0.0,41.317,41.672,42.782,43.315
+Experiment 06,Model comparison under simulated operating conditions,Stage 1 - Idle | Stage 2 - Low discharge | Stage 3 - Medium discharge | Stage 4 - High discharge | Stage 5 - Reduced load | Stage 6 - Idle,80.0,17.5,70.0,34.2,11,10.612,10.618,10.168,12.821,13.353,14.848

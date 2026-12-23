@@ -1,0 +1,60 @@
+{
+  "model": "XGBRegressor",
+  "target": "soc_ref",
+  "features_in_order": [
+    "v_ocv_est",
+    "v_ocv_mean_60s",
+    "current",
+    "i_mean_60s",
+    "temperature",
+    "v_std_60s",
+    "dvdt_60s",
+    "cycle_index"
+  ],
+  "best_params": {
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "n_estimators": 150
+  },
+  "fixed_params": {
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "tree_method": "hist"
+  },
+  "search_grid": {
+    "max_depth": [
+      4,
+      6,
+      8
+    ],
+    "learning_rate": [
+      0.05,
+      0.1
+    ]
+  },
+  "final_fit_rows": 443532,
+  "final_fit_cells": [
+    "B0005",
+    "B0006",
+    "B0007"
+  ],
+  "data_source": "NASA_PCoE_KAGGLE_CSV",
+  "feature_importances": {
+    "v_ocv_est": 0.1147,
+    "v_ocv_mean_60s": 0.5053,
+    "current": 0.1344,
+    "i_mean_60s": 0.0284,
+    "temperature": 0.0584,
+    "v_std_60s": 0.0958,
+    "dvdt_60s": 0.0531,
+    "cycle_index": 0.0099
+  },
+  "trained_at": "2026-12-10T18:53:02",
+  "python": "3.13.18",
+  "scikit_learn": "1.9.1",
+  "xgboost": "3.4.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "random_seed": 42
+}

@@ -1,0 +1,20 @@
+Running practical experiments (simulation - reference SOC is the virtual battery's state)
+  Experiment 01 (SOC estimation during charging): 1355 steps, 3 warning events
+  Experiment 02 (SOC estimation during discharging): 722 steps, 1 warning events
+  Experiment 03 (SOC estimation under variable load): 840 steps, 3 warning events
+  Experiment 04 (Battery temperature variation): 480 steps, 4 warning events
+  Experiment 05 (Low-SOC warning demonstration): 217 steps, 1 warning events
+  Experiment 06 (Model comparison under simulated operating conditions): 840 steps, 11 warning events
+  Scenario S7 High current / sudden load change: 276 steps
+  Scenario S8 Sensor disturbance: 913 steps
+
+Experiment summary:
+   experiment                                                 title  initial_soc_pct  final_simulated_soc_pct  duration_min  max_temperature_c  warning_events  MAE_coulomb_counting_pp  RMSE_coulomb_counting_pp  MAE_random_forest_pp  RMSE_random_forest_pp  MAE_xgboost_pp  RMSE_xgboost_pp
+Experiment 01                        SOC estimation during charging            30.07                    99.83         112.9              27.21               3                    0.009                     0.016                12.744                 15.132          13.594           16.148
+Experiment 02                     SOC estimation during discharging            99.86                     0.00          60.2              33.58               1                    0.000                     0.000                13.178                 14.910          13.779           16.338
+Experiment 03                    SOC estimation under variable load            90.00                    27.50          70.0              34.20               3                    0.037                     0.050                 9.194                 11.562           9.369           10.979
+Experiment 04                         Battery temperature variation            99.79                     0.00          40.0              64.57               4                    0.000                     0.000                 5.915                  7.187           4.107            5.100
+Experiment 05                         Low-SOC warning demonstration            29.86                     0.00          18.1              30.11               1                    0.000                     0.000                41.317                 41.672          42.782           43.315
+Experiment 06 Model comparison under simulated operating conditions            80.00                    17.50          70.0              34.20              11                   10.612                    10.618                10.168                 12.821          13.353           14.848
+
+Outputs written to results/practical_experiments and results/simulation_results

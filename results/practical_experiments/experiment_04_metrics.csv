@@ -1,0 +1,4 @@
+estimator,estimator_key,MAE_pp,RMSE_pp,R2,MaxAE_pp,n_steps
+Coulomb counting,coulomb_counting,0.0,0.0,1.0,0.0,480
+Random Forest,random_forest,5.915,7.187,0.938,13.419,480
+XGBoost,xgboost,4.107,5.1,0.9688,14.26,480

@@ -1,0 +1,17 @@
+scenario,model,MAE_pp,RMSE_pp
+ideal,Coulomb counting (rated capacity),14.456,16.933
+ideal,Coulomb counting (previous-cycle capacity),0.452,0.675
+ideal,Random Forest,2.85,4.996
+ideal,XGBoost,3.136,5.415
+initial_soc_-10pp,Coulomb counting (rated capacity),13.332,16.091
+initial_soc_-10pp,Coulomb counting (previous-cycle capacity),2.786,4.939
+initial_soc_-10pp,Random Forest,2.85,4.996
+initial_soc_-10pp,XGBoost,3.136,5.415
+current_gain_+2pct,Coulomb counting (rated capacity),13.388,15.872
+current_gain_+2pct,Coulomb counting (previous-cycle capacity),1.478,1.759
+current_gain_+2pct,Random Forest,3.001,5.174
+current_gain_+2pct,XGBoost,3.122,5.421
+current_offset_+20mA,Coulomb counting (rated capacity),13.691,16.059
+current_offset_+20mA,Coulomb counting (previous-cycle capacity),1.271,1.572
+current_offset_+20mA,Random Forest,3.097,4.997
+current_offset_+20mA,XGBoost,3.269,5.237

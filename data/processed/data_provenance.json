@@ -1,0 +1,41 @@
+{
+  "data_source": "NASA_PCoE_KAGGLE_CSV",
+  "processed_at": "2026-12-10T18:48:56",
+  "split_cells": {
+    "train": [
+      "B0005",
+      "B0007"
+    ],
+    "validation": [
+      "B0006"
+    ],
+    "test": [
+      "B0018"
+    ]
+  },
+  "soc_features": [
+    "v_ocv_est",
+    "v_ocv_mean_60s",
+    "current",
+    "i_mean_60s",
+    "temperature",
+    "v_std_60s",
+    "dvdt_60s",
+    "cycle_index"
+  ],
+  "reference_soc": "calculated per cycle from measured current (see preprocessing.py)",
+  "soh_supported": true,
+  "best_params": {
+    "random_forest": {
+      "n_estimators": 120,
+      "max_depth": 22,
+      "min_samples_leaf": 10,
+      "max_features": 0.6
+    },
+    "xgboost": {
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "n_estimators": 150
+    }
+  }
+}

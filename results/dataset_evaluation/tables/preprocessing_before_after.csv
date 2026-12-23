@@ -1,0 +1,3 @@
+stage,rows,cells,cycles,missing_values,duplicate_rows,invalid_values,voltage_range_V,current_range_A,temperature_range_C
+raw (as loaded),2089050,4,1280,6,0,15,-0.001 .. 8.393,-4.509 .. 1.536,21.81 .. 42.33
+after preprocessing,562007,4,1261,0,0,0,1.737 .. 4.215,-2.029 .. 1.536,21.90 .. 42.08

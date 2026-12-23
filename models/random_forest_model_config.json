@@ -1,0 +1,62 @@
+{
+  "model": "RandomForestRegressor",
+  "target": "soc_ref",
+  "features_in_order": [
+    "v_ocv_est",
+    "v_ocv_mean_60s",
+    "current",
+    "i_mean_60s",
+    "temperature",
+    "v_std_60s",
+    "dvdt_60s",
+    "cycle_index"
+  ],
+  "best_params": {
+    "n_estimators": 120,
+    "max_depth": 22,
+    "min_samples_leaf": 10,
+    "max_features": 0.6
+  },
+  "search_grid": {
+    "n_estimators": [
+      120
+    ],
+    "max_depth": [
+      10,
+      16,
+      22
+    ],
+    "min_samples_leaf": [
+      10,
+      30
+    ],
+    "max_features": [
+      0.6
+    ]
+  },
+  "tuning_subsample_fraction": 0.3,
+  "final_fit_rows": 443532,
+  "final_fit_cells": [
+    "B0005",
+    "B0006",
+    "B0007"
+  ],
+  "data_source": "NASA_PCoE_KAGGLE_CSV",
+  "feature_importances": {
+    "v_ocv_est": 0.2255,
+    "v_ocv_mean_60s": 0.3936,
+    "current": 0.0665,
+    "i_mean_60s": 0.049,
+    "temperature": 0.0661,
+    "v_std_60s": 0.1533,
+    "dvdt_60s": 0.0301,
+    "cycle_index": 0.0159
+  },
+  "trained_at": "2026-12-10T18:52:25",
+  "python": "3.13.18",
+  "scikit_learn": "1.9.1",
+  "xgboost": "3.4.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "random_seed": 42
+}
